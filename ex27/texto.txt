@@ -1,0 +1,14 @@
+Parabéns, viajante galáctico!
+Você está dominando C aos poucos.
+Don't Panic 🚀
+
+/*
+./ft_display_file
+# Nome do ficheiro em falta
+
+./ft_display_file texto.txt outro.txt
+# Too many arguments
+
+./ft_display_file inexistente.txt
+# Cannot read file
+*/

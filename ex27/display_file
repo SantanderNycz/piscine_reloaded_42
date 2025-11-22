@@ -1,0 +1,44 @@
+#include <fcntl.h>
+#include <unistd.h>
+
+#define BUF_SIZE 4096
+
+void	ft_putstr(char *str)
+{
+	while (*str)
+		write(1, str++, 1);
+}
+
+void	ft_puterror(char *str)
+{
+	while (*str)
+		write(2, str++, 1);
+}
+
+int	main(int argc, char **argv)
+{
+	int		fd;
+	int		bytes_read;
+	char	buffer[BUF_SIZE];
+
+	if (argc < 2)
+	{
+		ft_puterror("Nome do ficheiro em falta\n");
+		return (1);
+	}
+	if (argc > 2)
+	{
+		ft_puterror("Too many arguments\n");
+		return (1);
+	}
+	fd = open(argv[1], O_RDONLY);
+	if (fd < 0)
+	{
+		ft_puterror("Cannot read file\n");
+		return (1);
+	}
+	while ((bytes_read = read(fd, buffer, BUF_SIZE)) > 0)
+		write(1, buffer, bytes_read);
+	close(fd);
+	return (0);
+}
